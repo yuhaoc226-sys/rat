@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwx4u"]
 size = Vector2(116, 58)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxi2o"]
+size = Vector2(158, 117)
+
 [node name="Rat" type="CharacterBody2D" unique_id=147440417]
 script = ExtResource("1_ikqqy")
 
@@ -22,5 +25,12 @@ shape = SubResource("RectangleShape2D_kwx4u")
 
 [node name="TestingGameBoard" parent="Camera2D" unique_id=583967459 instance=ExtResource("3_qaslg")]
 position = Vector2(-575, -334)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Camera2D" unique_id=1443496579]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/StaticBody2D" unique_id=1147271038]
+position = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_kxi2o")
 
 [connection signal="gamePaused" from="Camera2D/TestingGameBoard" to="." method="_on_testing_game_board_game_paused"]
