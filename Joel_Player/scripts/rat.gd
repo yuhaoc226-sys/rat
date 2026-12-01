@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var speed = 300.0
 var jump_velocity = -400.0
+@onready var attack_cooldown_timer = $AttackTimer as Timer
 
 var second_jump = true
 var paused = false
@@ -10,8 +11,8 @@ var attack_cooldown = true
 var items = []
 
 signal pickup(item)
-signal attack_timer
 signal attack
+signal despawn_attack
 
 func _ready() -> void:
 	Global.playerRef = self
@@ -42,8 +43,8 @@ func _physics_process(delta: float) -> void:
 		
 		if Input.is_action_just_pressed("attack") and (attack_cooldown):
 			attack_cooldown = false
-			attack_timer.emit()
 			attack.emit(global_position)
+			attack_cooldown_timer.start()
 
 		# Get the input direction and handle the movement/deceleration.
 		# As good practice, you should replace UI actions with custom gameplay actions.
@@ -58,6 +59,7 @@ func _physics_process(delta: float) -> void:
 func _on_testing_game_board_game_paused() -> void:
 	paused = !paused
 
-
 func _on_attack_timer_timeout() -> void:
 	attack_cooldown = true
+	attack_cooldown_timer.wait_time = 0.5
+	despawn_attack.emit()
