@@ -1,6 +1,7 @@
 extends Node2D
 
 var attack_scene: PackedScene = load("res://Scenes/rat_attack.tscn")
+var attack = attack_scene.instantiate()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,7 +12,8 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_rat_attack(pos) -> void:
-	var attack = attack_scene.instantiate()
-	$".".add_child(attack)
-	attack.position = pos
-	print("attack")
+	add_child(attack)
+	attack.global_position = pos
+
+func _on_rat_despawn_attack() -> void:
+	remove_child(attack)
