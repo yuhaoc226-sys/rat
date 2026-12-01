@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bjfqcpsq88xvd"]
+
+[ext_resource type="Script" uid="uid://b2jajbegdcqck" path="res://yuhao_MapDesign/MapScene/AtlanticStation/script/water.gd" id="1_0wpi8"]
+[ext_resource type="Texture2D" uid="uid://cyohvxk382w5d" path="res://assets/mapAssets/flowingwater.png" id="2_3vbas"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_saau1"]
+size = Vector2(43, 96)
+
+[node name="Water" type="Node2D" unique_id=2001277969]
+script = ExtResource("1_0wpi8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=866241568]
+scale = Vector2(2.4444444, 1.2972972)
+texture = ExtResource("2_3vbas")
+
+[node name="StaticBody2D" type="Area2D" parent="." unique_id=2046418766]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1491586143]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_saau1")
+
+[connection signal="body_entered" from="StaticBody2D" to="." method="_on_static_body_2d_body_entered"]
