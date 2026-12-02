@@ -16,5 +16,3 @@ func _on_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, 
 	if not triggered:
 		$Sprite2D.flip_h = true
 		$Polygon2D/Gate.open()
-	
-	pass # Replace with function body.
