@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b36cdaoygob4x" path="res://Joel_Player/scripts/rat.gd" id="1_ikqqy"]
 [ext_resource type="Texture2D" uid="uid://b0guhr3r7oqim" path="res://Joel_Player/assets/rat.webp" id="1_uiird"]
 [ext_resource type="PackedScene" uid="uid://duc3b6ta6aciw" path="res://yuhao_SettingsUI/testing/testing gameBoard.tscn" id="3_qaslg"]
+[ext_resource type="Script" uid="uid://7d5xba1t5eue" path="res://Scenes/attack_list.gd" id="4_1v7x8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwx4u"]
 size = Vector2(116, 58)
@@ -33,4 +34,12 @@ collision_layer = 4
 position = Vector2(1, 1.5)
 shape = SubResource("RectangleShape2D_kxi2o")
 
+[node name="AttackList" type="Node2D" parent="." unique_id=1962706048]
+script = ExtResource("4_1v7x8")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=396660563]
+
+[connection signal="attack" from="." to="AttackList" method="_on_rat_attack"]
+[connection signal="despawn_attack" from="." to="AttackList" method="_on_rat_despawn_attack"]
 [connection signal="gamePaused" from="Camera2D/TestingGameBoard" to="." method="_on_testing_game_board_game_paused"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

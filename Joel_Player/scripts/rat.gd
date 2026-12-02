@@ -3,6 +3,7 @@ extends CharacterBody2D
 var speed = 300.0
 var jump_velocity = -400.0
 @onready var attack_cooldown_timer = $AttackTimer as Timer
+@onready var attack_list = $AttackList
 
 var second_jump = true
 var paused = false
