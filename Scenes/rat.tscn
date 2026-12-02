@@ -38,6 +38,8 @@ shape = SubResource("RectangleShape2D_kxi2o")
 script = ExtResource("4_1v7x8")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=396660563]
+wait_time = 0.5
+one_shot = true
 
 [connection signal="attack" from="." to="AttackList" method="_on_rat_attack"]
 [connection signal="despawn_attack" from="." to="AttackList" method="_on_rat_despawn_attack"]
