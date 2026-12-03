@@ -12,7 +12,7 @@ size = Vector2(235.5, 236.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xube5"]
 size = Vector2(1195, 58)
 
-[node name="ChTscn_AtlanticStation" type="Node2D" unique_id=68853752]
+[node name="ChTscn" type="Node2D" unique_id=68853752]
 script = ExtResource("1_xube5")
 
 [node name="Enterance" type="Area2D" parent="." unique_id=1776043046]
@@ -41,6 +41,18 @@ collision_layer = 4
 [node name="CameraCollision" type="CollisionShape2D" parent="CameraCollision" unique_id=1491734013]
 position = Vector2(1, -0.625)
 shape = SubResource("RectangleShape2D_xube5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1462283405]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=715517065]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="body_entered" from="Enterance" to="." method="_on_player_entering_the_scene"]
 [connection signal="body_entered" from="Exit" to="." method="_on_player_leaving_the_scene"]
