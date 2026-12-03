@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ddjr6gp52gc23"]
+
+[ext_resource type="Script" uid="uid://bmouux1hxexqm" path="res://yuhao_MapDesign/MapScene/AtlanticStation/script/sewer_gate.gd" id="1_w3y6n"]
+[ext_resource type="PackedScene" uid="uid://b87lnw73ebujo" path="res://yuhao_MapDesign/MapElements/gate.tscn" id="2_hcvi8"]
+[ext_resource type="Texture2D" uid="uid://my0lkyfud4k0" path="res://assets/mapAssets/images-removebg-preview.png" id="3_wbdwf"]
+
+[node name="GatePuzzleCombo" type="Area2D" unique_id=1086248709]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_w3y6n")
+
+[node name="Polygon2D" type="CollisionPolygon2D" parent="." unique_id=703480076]
+position = Vector2(1108, 328)
+rotation = -3.1415925
+scale = Vector2(0.19, 0.19)
+polygon = PackedVector2Array(105.26318, 126.315796, -89.47363, -21.052612, -94.73682, 131.57898)
+
+[node name="Gate" parent="Polygon2D" unique_id=1669342973 instance=ExtResource("2_hcvi8")]
+z_index = -1
+position = Vector2(-210.52588, 847.36847)
+rotation = -1.5707964
+scale = Vector2(2.1052632, 2.1052632)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=904057734]
+position = Vector2(1108, 328)
+rotation = -3.1415925
+scale = Vector2(0.19, 0.19)
+texture = ExtResource("3_wbdwf")
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
