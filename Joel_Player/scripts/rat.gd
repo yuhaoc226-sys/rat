@@ -55,6 +55,13 @@ func _physics_process(delta: float) -> void:
 			velocity.x = direction * speed
 		else:
 			velocity.x = move_toward(velocity.x, 0, speed)
+		
+		if direction > 0:
+			$RatRight.visible = true
+			$RatLeft.visible = false
+		elif direction < 0:
+			$RatRight.visible = false
+			$RatLeft.visible = true
 
 		move_and_slide()
 
