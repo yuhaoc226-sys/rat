@@ -18,4 +18,5 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if (!elevatorGateLeverTriggered):
 		$elevator/elevatorGateLever/elevatorGateLever.flip_h = true
 		$elevator/elevatorGate.open()
+		print("collide")
 	pass # Replace with function body.
