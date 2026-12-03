@@ -1,30 +1,37 @@
 [gd_scene format=3 uid="uid://dxyv25f3w66v7"]
 
-[ext_resource type="Script" uid="uid://b36cdaoygob4x" path="res://Joel_Player/scripts/rat.gd" id="1_ikqqy"]
-[ext_resource type="Texture2D" uid="uid://b0guhr3r7oqim" path="res://Joel_Player/assets/rat.webp" id="1_uiird"]
-[ext_resource type="PackedScene" uid="uid://duc3b6ta6aciw" path="res://yuhao_SettingsUI/testing/testing gameBoard.tscn" id="3_qaslg"]
-[ext_resource type="Script" uid="uid://7d5xba1t5eue" path="res://Scenes/attack_list.gd" id="4_1v7x8"]
+[ext_resource type="Script" uid="uid://b36cdaoygob4x" path="res://Joel_Player/scripts/rat.gd" id="1_he66r"]
+[ext_resource type="PackedScene" uid="uid://duc3b6ta6aciw" path="res://yuhao_SettingsUI/testing/testing gameBoard.tscn" id="2_6271o"]
+[ext_resource type="Texture2D" uid="uid://dmodv32630yqh" path="res://Joel_Player/assets/Ratright.png" id="2_cainm"]
+[ext_resource type="Script" uid="uid://7d5xba1t5eue" path="res://Joel_Player/scripts/attack_list.gd" id="3_cainm"]
+[ext_resource type="Texture2D" uid="uid://d22hbm67op8v4" path="res://Joel_Player/assets/Ratleft.png" id="3_tyyep"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwx4u"]
-size = Vector2(116, 58)
+size = Vector2(136, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxi2o"]
 size = Vector2(158, 117)
 
 [node name="Rat" type="CharacterBody2D" unique_id=147440417]
-script = ExtResource("1_ikqqy")
+script = ExtResource("1_he66r")
 
-[node name="Rat" type="Sprite2D" parent="." unique_id=280076226]
-scale = Vector2(0.157, 0.15)
-texture = ExtResource("1_uiird")
+[node name="RatRight" type="Sprite2D" parent="." unique_id=280076226]
+scale = Vector2(0.184, 0.175)
+texture = ExtResource("2_cainm")
+
+[node name="RatLeft" type="Sprite2D" parent="." unique_id=1714930785]
+visible = false
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("3_tyyep")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=182329663]
+position = Vector2(1, 4.5)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_kwx4u")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=158004194]
 
-[node name="TestingGameBoard" parent="Camera2D" unique_id=583967459 instance=ExtResource("3_qaslg")]
+[node name="TestingGameBoard" parent="Camera2D" unique_id=583967459 instance=ExtResource("2_6271o")]
 position = Vector2(-575, -334)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Camera2D" unique_id=1443496579]
@@ -35,7 +42,7 @@ position = Vector2(1, 1.5)
 shape = SubResource("RectangleShape2D_kxi2o")
 
 [node name="AttackList" type="Node2D" parent="." unique_id=1962706048]
-script = ExtResource("4_1v7x8")
+script = ExtResource("3_cainm")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=396660563]
 wait_time = 0.5

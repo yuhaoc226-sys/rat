@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0guhr3r7oqim"
-path="res://.godot/imported/rat.webp-f0f0ad7ef0cd0653fe6f18ce608f303d.ctex"
+uid="uid://dmodv32630yqh"
+path="res://.godot/imported/Ratright.png-563209c406795a5ed326148512c5e0e3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Joel_Player/assets/rat.webp"
-dest_files=["res://.godot/imported/rat.webp-f0f0ad7ef0cd0653fe6f18ce608f303d.ctex"]
+source_file="res://Joel_Player/assets/Ratright.png"
+dest_files=["res://.godot/imported/Ratright.png-563209c406795a5ed326148512c5e0e3.ctex"]
 
 [params]
 

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://ws25d7di7fgl"]
 
 [ext_resource type="Texture2D" uid="uid://dl4fh5426ryqx" path="res://assets/shared/icon.svg" id="1_oi4cd"]
-[ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Scenes/rat.tscn" id="2_oi4cd"]
-[ext_resource type="PackedScene" uid="uid://b4b0eevdtu60c" path="res://Joel_Enemies/bomb/scenes/bomb.tscn" id="3_ei24y"]
+[ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Joel_Player/scenes/rat.tscn" id="2_oi4cd"]
+[ext_resource type="PackedScene" uid="uid://b4b0eevdtu60c" path="res://archive/conflicts/enemies/bomb/scenes/bomb.tscn" id="3_ei24y"]
+
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_13w8k"]
 texture = ExtResource("1_oi4cd")

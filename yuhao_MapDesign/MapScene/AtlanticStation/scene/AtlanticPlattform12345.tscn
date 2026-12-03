@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://di30v1kwu62ta" path="res://yuhao_MapDesign/MapScene/AtlanticStation/script/atlantic_plattform_12345.gd" id="3_dtrx4"]
 [ext_resource type="PackedScene" uid="uid://25o3mirlu0vb" path="res://yuhao_MapDesign/MapScene/AtlanticStation/scene/ChTscn.tscn" id="3_mu3gn"]
 [ext_resource type="Texture2D" uid="uid://dlwl8jfyyvfom" path="res://assets/mapAssets/ceramicTileAssets.webp" id="3_usuvv"]
-[ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Scenes/rat.tscn" id="5_mu3gn"]
+[ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Joel_Player/scenes/rat.tscn" id="5_mu3gn"]
 [ext_resource type="Texture2D" uid="uid://bxe3l1l8ngo28" path="res://assets/mapAssets/AtlanticPlatfform12345.jpg" id="6_2ls22"]
 [ext_resource type="PackedScene" uid="uid://b87lnw73ebujo" path="res://yuhao_MapDesign/MapElements/gate.tscn" id="8_itx1s"]
 [ext_resource type="Texture2D" uid="uid://my0lkyfud4k0" path="res://assets/mapAssets/images-removebg-preview.png" id="9_wfpdb"]
@@ -2395,7 +2395,7 @@ script = ExtResource("3_dtrx4")
 position = Vector2(2, 1)
 
 [node name="Rat" parent="." unique_id=147440417 instance=ExtResource("5_mu3gn")]
-position = Vector2(167, -465)
+position = Vector2(3792, -959)
 
 [node name="AtlanticPlatfform12345" type="Sprite2D" parent="Rat" unique_id=971325697]
 modulate = Color(1, 1, 1, 0.46666667)

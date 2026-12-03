@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8wg2pqo5nb8i"
-path="res://.godot/imported/attack.webp-e5e522b0a6d14472eba703cbbaa94760.ctex"
+uid="uid://d22hbm67op8v4"
+path="res://.godot/imported/Ratleft.png-1cd6539333392aad57170fbe07b92cca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Joel_Player/assets/attack.webp"
-dest_files=["res://.godot/imported/attack.webp-e5e522b0a6d14472eba703cbbaa94760.ctex"]
+source_file="res://Joel_Player/assets/Ratleft.png"
+dest_files=["res://.godot/imported/Ratleft.png-1cd6539333392aad57170fbe07b92cca.ctex"]
 
 [params]
 

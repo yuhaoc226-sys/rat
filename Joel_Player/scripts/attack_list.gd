@@ -1,6 +1,6 @@
 extends Node2D
 
-var attack_scene: PackedScene = load("res://Scenes/rat_attack.tscn")
+var attack_scene: PackedScene = load("res://Joel_Player/scenes/rat_attack.tscn")
 var attack = attack_scene.instantiate()
 
 # Called when the node enters the scene tree for the first time.

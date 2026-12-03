@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://dbv8k43synsqf"]
 
 [ext_resource type="Texture2D" uid="uid://b71vppyxvcg00" path="res://assets/third_party/verdant_tileset/store_assets/shot_1_whats_free.png" id="1_puiuh"]
-[ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Scenes/rat.tscn" id="2_puiuh"]
+[ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Joel_Player/scenes/rat.tscn" id="2_puiuh"]
+
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gy4wy"]
 texture = ExtResource("1_puiuh")

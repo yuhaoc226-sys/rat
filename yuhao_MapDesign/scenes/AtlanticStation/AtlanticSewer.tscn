@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dty1uodukgrwl" path="res://assets/mapAssets/waterPixel.png" id="1_ybs4d"]
 [ext_resource type="Texture2D" uid="uid://ngxbxon45pe" path="res://assets/third_party/verdant_tileset/godot/autotile_dirt.png" id="2_0i80t"]
 [ext_resource type="Texture2D" uid="uid://840xwous4tba" path="res://assets/mapAssets/sewerPixel.png" id="3_2gjyk"]
-[ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Scenes/rat.tscn" id="4_ctjcc"]
+[ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Joel_Player/scenes/rat.tscn" id="4_ctjcc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e5ai3"]
 texture = ExtResource("1_ybs4d")
