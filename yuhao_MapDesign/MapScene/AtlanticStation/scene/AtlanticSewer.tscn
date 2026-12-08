@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://dxyv25f3w66v7" path="res://Joel_Player/scenes/rat.tscn" id="4_sm5l8"]
 [ext_resource type="PackedScene" uid="uid://25o3mirlu0vb" path="res://yuhao_MapDesign/MapScene/AtlanticStation/scene/ChTscn.tscn" id="8_kw2un"]
 
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e5ai3"]
 texture = ExtResource("1_a3dpr")
 0:0/0 = 0
@@ -3394,6 +3393,11 @@ tile_map_data = PackedByteArray("AADZ/x8AAgAKAAMAAADZ/yAAAgAKAAMAAADZ/yEAAgAKAAM
 tile_set = SubResource("TileSet_py5r0")
 script = ExtResource("4_qcthc")
 
+[node name="Area2D" type="Area2D" parent="." unique_id=1553923603]
+
+[node name="ChTscn_AtlanticStation" parent="Area2D" unique_id=180109470 instance=ExtResource("8_kw2un")]
+position = Vector2(2036, -191)
+
 [node name="Rat" parent="." unique_id=147440417 instance=ExtResource("4_sm5l8")]
 position = Vector2(2037, 181)
 
@@ -3406,6 +3410,3 @@ tile_map_data = PackedByteArray("AACBAA0AAAAKAAMAAACCAA0AAAAKAAMAAACDAA0AAAAKAAM
 tile_set = SubResource("TileSet_saau1")
 
 [node name="Timer" type="Timer" parent="." unique_id=1101032905]
-
-[node name="ChTscn_AtlanticStation" parent="." unique_id=180109470 instance=ExtResource("8_kw2un")]
-position = Vector2(2032, -199)

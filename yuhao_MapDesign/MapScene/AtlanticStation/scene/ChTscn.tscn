@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://25o3mirlu0vb"]
 
-[ext_resource type="Script" uid="uid://bwisfc1bo53q2" path="res://yuhao_MapDesign/MapScene/AtlanticStation/script/ChTscn_AtlanticStation.gd" id="1_xube5"]
+[ext_resource type="Script" uid="uid://bwisfc1bo53q2" path="res://yuhao_MapDesign/MapScene/AtlanticStation/script/ChTscn.gd" id="1_xube5"]
 [ext_resource type="Texture2D" uid="uid://c0wm5hgsgbirh" path="res://assets/mapAssets/tranSceneLight.png" id="2_uc83n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxi2o"]
