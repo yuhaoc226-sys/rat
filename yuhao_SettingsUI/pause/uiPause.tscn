@@ -1,7 +1,29 @@
 [gd_scene format=3 uid="uid://cqq12f4rx1n06"]
 
-[ext_resource type="Script" uid="uid://p1ahuca3b3sv" path="res://yuhao_SettingsUI/pause/ui_pause.gd" id="1_skukw"]
-[ext_resource type="Script" uid="uid://c6lr5tnasnta7" path="res://yuhao_SettingsUI/pause/resume_game.gd" id="2_pvsmp"]
+[sub_resource type="GDScript" id="GDScript_qpq57"]
+script/source = "extends Control
+@onready var pausingUI = preload(\"res://yuhao_SettingsUI/pause/uiPause.tscn\")
+@onready var settingUI = preload(\"res://yuhao_SettingsUI/settings/Settings.tscn\")
+signal unpaused
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_settings_button_down() -> void:
+	var settings_instance = settingUI.instantiate()
+	settings_instance.name = \"Settings\"
+	add_child(settings_instance)
+
+
+func _on_resume_game_button_down() -> void:
+	$\".\".queue_free()
+	
+"
 
 [node name="Control" type="Control" unique_id=1444024070]
 layout_mode = 3
@@ -10,7 +32,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_skukw")
+script = SubResource("GDScript_qpq57")
 
 [node name="uiPausetransparentBackground" type="ColorRect" parent="." unique_id=1188473127]
 self_modulate = Color(0.13551384, 0.28852043, 0.05338806, 0.11372549)
@@ -27,7 +49,6 @@ offset_top = 99.0
 offset_right = 737.0
 offset_bottom = 159.0
 text = "Resume Game"
-script = ExtResource("2_pvsmp")
 
 [node name="Settings" type="Button" parent="." unique_id=308706224]
 layout_mode = 0

@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d22hbm67op8v4" path="res://Joel_Player/assets/Ratleft.png" id="3_tyyep"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwx4u"]
-size = Vector2(136, 54)
+size = Vector2(120, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxi2o"]
 size = Vector2(158, 117)
@@ -25,7 +25,7 @@ scale = Vector2(0.175, 0.175)
 texture = ExtResource("3_tyyep")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=182329663]
-position = Vector2(1, 4.5)
+position = Vector2(5, 5.5)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_kwx4u")
 
@@ -47,6 +47,7 @@ script = ExtResource("3_cainm")
 [node name="AttackTimer" type="Timer" parent="." unique_id=396660563]
 wait_time = 0.5
 one_shot = true
+ignore_time_scale = true
 
 [connection signal="attack" from="." to="AttackList" method="_on_rat_attack"]
 [connection signal="despawn_attack" from="." to="AttackList" method="_on_rat_despawn_attack"]
