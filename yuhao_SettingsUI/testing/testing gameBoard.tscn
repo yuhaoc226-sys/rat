@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://duc3b6ta6aciw"]
 
-[ext_resource type="Script" uid="uid://d0hcvpjjuql7c" path="res://yuhao_SettingsUI/testing/testing_game_board.gd" id="1_8atj2"]
+[ext_resource type="Script" uid="uid://d0hcvpjjuql7c" path="res://yuhao_SettingsUI/testing/settings_display.gd" id="1_8atj2"]
 [ext_resource type="PackedScene" uid="uid://cqq12f4rx1n06" path="res://yuhao_SettingsUI/pause/uiPause.tscn" id="2_cu016"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_kxi2o"]

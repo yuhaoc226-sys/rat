@@ -4,11 +4,14 @@ var speed = 300.0
 var jump_velocity = -400.0
 @onready var attack_cooldown_timer = $AttackTimer as Timer
 @onready var attack_list = $AttackList
-@onready var direction = true
 
 var second_jump = true
 var paused = false
 var attack_cooldown = true
+var facing_left = false
+var facing_right = true
+var facing_up = false
+var facing_down = false
 
 var items = []
 
@@ -42,6 +45,30 @@ func _physics_process(delta: float) -> void:
 			
 		if Input.is_action_pressed("sprint"):
 			speed = 500.0
+		
+		if Input.is_action_pressed("face_left"):
+			facing_left = true
+			facing_right = false
+			facing_up = false
+			facing_down = false
+		
+		if Input.is_action_pressed("face_right"):
+			facing_left = false
+			facing_right = true
+			facing_up = false
+			facing_down = false
+		
+		if Input.is_action_pressed("face_up"):
+			facing_left = false
+			facing_right = false
+			facing_up = true
+			facing_down = false
+		
+		if Input.is_action_pressed("face_down"):
+			facing_left = false
+			facing_right = false
+			facing_up = false
+			facing_down = true
 		
 		if Input.is_action_just_pressed("attack") and (attack_cooldown):
 			attack_cooldown = false
