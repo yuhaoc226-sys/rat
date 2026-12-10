@@ -37,6 +37,7 @@ texture = ExtResource("2_uc83n")
 
 [node name="CameraCollision" type="StaticBody2D" parent="." unique_id=1860669851]
 collision_layer = 4
+collision_mask = 4
 
 [node name="CameraCollision" type="CollisionShape2D" parent="CameraCollision" unique_id=1491734013]
 position = Vector2(1, -0.625)

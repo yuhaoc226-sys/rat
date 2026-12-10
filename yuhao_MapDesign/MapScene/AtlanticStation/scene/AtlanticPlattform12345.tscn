@@ -2396,14 +2396,15 @@ position = Vector2(4022, -826)
 
 [node name="ChTscnSewer" parent="ChTscnArea" unique_id=68853752 instance=ExtResource("3_mu3gn")]
 position = Vector2(-4022, 826)
+rotation = 3.1415927
 
 [node name="Rat" parent="." unique_id=147440417 instance=ExtResource("5_mu3gn")]
-position = Vector2(122, -447)
+position = Vector2(216, -509)
 
 [node name="AtlanticPlatfform12345" type="Sprite2D" parent="Rat" unique_id=971325697]
 modulate = Color(1, 1, 1, 0.46666667)
 z_index = -2
-position = Vector2(-2426, -951)
+position = Vector2(10, 8)
 scale = Vector2(2.1594746, 1.6225)
 texture = ExtResource("6_2ls22")
 
