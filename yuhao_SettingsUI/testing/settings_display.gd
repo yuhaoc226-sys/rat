@@ -4,7 +4,7 @@ extends Node2D
 signal gamePaused
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -14,13 +14,15 @@ func _process(delta: float) -> void:
 	
 func _uiCall() -> void:
 	if Input.is_action_just_pressed("openSettings"):
-		gamePaused.emit()
+ # Close the pause menu.
 		if has_node("uiPause"):
 			get_node("uiPause").queue_free()
 			get_tree().paused = false
+			gamePaused.emit()
 			return
-
 		var pause_instance = pausingUI.instantiate()
 		pause_instance.name = "uiPause"
-		
 		add_child(pause_instance)
+
+		get_tree().paused = true
+		gamePaused.emit()

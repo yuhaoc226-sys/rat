@@ -2,31 +2,79 @@ extends Node
 
 var playerRef = null
 
+# Player HP
+var max_hp: int = 10
+var hp: int = 10
+
+
 func _exit_tree():
-	pushToJSONDB(playerRef.items)
+	if playerRef != null:
+		pushToJSONDB(playerRef.items)
 
 
 func pushToJSONDB(array):
 	var json_push = {
-		"items":[]
+		"items": [],
+		"max_hp": max_hp,
+		"hp": hp
 	}
+
 	for item in array:
 		json_push["items"].append({
-			"name" : item.getName(),
-			"id" : item.getId(),
-			"description" : item.getDescription()
+			"name": item.getName(),
+			"id": item.getId(),
+			"description": item.getDescription()
 		})
+
 	var converted_json = JSON.stringify(json_push)
-	var file_ref = FileAccess.open("res://Kerui_Inventory/data/playerInventory.json", FileAccess.WRITE)
+
+	var file_ref = FileAccess.open(
+		"res://Kerui_Inventory/data/playerInventory.json",
+		FileAccess.WRITE
+	)
+
+	if file_ref == null:
+		push_error("Unable to save player data.")
+		return
+
 	file_ref.store_string(converted_json)
 	file_ref.close()
+
+
 func pullFromJSONDB():
 	var arrayOfItemsFromDB = []
-	var file = FileAccess.open("res://Kerui_Inventory/data/playerInventory.json", FileAccess.READ)
+
+	var file = FileAccess.open(
+		"res://Kerui_Inventory/data/playerInventory.json",
+		FileAccess.READ
+	)
+
+	if file == null:
+		push_error("Unable to read player data.")
+		return arrayOfItemsFromDB
+
 	var dictFromFile = file.get_as_text()
 	file.close()
+
 	var jsonReader = JSON.new()
-	jsonReader.parse(dictFromFile)
-	for item in jsonReader.data["items"]:
-		arrayOfItemsFromDB.append(gameItems.new(item["name"], item["id"]))
+	var error = jsonReader.parse(dictFromFile)
+
+	if error != OK:
+		push_error("Failed to parse playerInventory.json")
+		return arrayOfItemsFromDB
+
+	var data = jsonReader.data
+
+	# Load HP, including compatibility with old saves.
+	max_hp = data.get("max_hp", data.get("max_energy", 10))
+	hp = data.get("hp", data.get("energy", max_hp))
+
+	hp = clampi(hp, 0, max_hp)
+
+	# Load inventory.
+	for item in data["items"]:
+		arrayOfItemsFromDB.append(
+			gameItems.new(item["name"], item["id"])
+		)
+
 	return arrayOfItemsFromDB
