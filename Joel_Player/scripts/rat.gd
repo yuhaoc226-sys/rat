@@ -27,7 +27,10 @@ var facing_up = false
 var facing_down = false
 
 var items = []
-
+var max_hp: int
+var hp: int
+var energy: int
+var max_energy: int
 # Stores the TextureRect nodes representing individual batteries.
 var battery_icons: Array[TextureRect] = []
 
@@ -38,17 +41,20 @@ signal despawn_attack
 
 func _ready() -> void:
 	Global.playerRef = self
-
 	testing_game_board.gamePaused.connect(
 		_on_testing_game_board_game_paused
 	)
 
-	items = Global.pullFromJSONDB()
+	var dbCall = Global.pullFromJSONDB()
+	items = dbCall[0]
+	max_hp = dbCall[1][0]
+	hp = dbCall[1][1]
 	items[0].printOutItemPropterties()
 
 	create_hp_hud()
 	refresh_hp_hud()
-
+	energy = 10
+	max_energy = 10
 
 func _physics_process(delta: float) -> void:
 	if not paused:
@@ -124,7 +130,7 @@ func create_hp_hud() -> void:
 
 	hp_icons.clear()
 
-	for i in range(Global.max_hp):
+	for i in range(max_hp):
 		var battery := TextureRect.new()
 
 		battery.texture = BATTERY_TEXTURE
@@ -136,8 +142,8 @@ func create_hp_hud() -> void:
 		hp_icons.append(battery)
 
 	var total_width = (
-		Global.max_hp * BATTERY_SIZE.x
-		+ max(0, Global.max_hp - 1) * BATTERY_SEPARATION
+		max_hp * BATTERY_SIZE.x
+		+ max(0, max_hp - 1) * BATTERY_SEPARATION
 	)
 
 	hp_row.add_theme_constant_override(
@@ -152,15 +158,15 @@ func create_hp_hud() -> void:
 
 
 func refresh_hp_hud() -> void:
-	Global.hp = clampi(Global.hp, 0, Global.max_hp)
+	hp = clampi(hp, 0, max_hp)
 
 	for i in range(hp_icons.size()):
-		if i < Global.hp:
+		if i < hp:
 			hp_icons[i].modulate = Color.WHITE
 		else:
 			hp_icons[i].modulate = Color.BLACK
 
-	var hp_percentage = float(Global.hp) / float(Global.max_hp)
+	var hp_percentage = float(hp) / float(max_hp)
 
 	if hp_percentage <= 0.0:
 		moon_phase_label.text = "🌑"
@@ -178,7 +184,7 @@ func take_damage(amount: int) -> void:
 	if amount <= 0:
 		return
 
-	Global.hp = maxi(0, Global.hp - amount)
+	hp = maxi(0, hp - amount)
 	refresh_hp_hud()
 
 
@@ -186,9 +192,9 @@ func restore_hp(amount: int) -> void:
 	if amount <= 0:
 		return
 
-	Global.hp = mini(
-		Global.hp + amount,
-		Global.max_hp
+	hp = mini(
+		hp + amount,
+		max_hp
 	)
 
 	refresh_hp_hud()
@@ -198,8 +204,8 @@ func increase_max_hp(amount: int) -> void:
 	if amount <= 0:
 		return
 
-	Global.max_hp += amount
-	Global.hp += amount
+	max_hp += amount
+	hp += amount
 
 	create_hp_hud()
 	refresh_hp_hud()
@@ -207,12 +213,12 @@ func increase_max_hp(amount: int) -> void:
 	
 func refresh_energy_hud() -> void:
 	var current_energy = clampi(
-		Global.energy,
+		energy,
 		0,
-		Global.max_energy
+		max_energy
 	)
 
-	Global.energy = current_energy
+	energy = current_energy
 	
 	for i in range(battery_icons.size()):
 		if i < current_energy:
@@ -224,10 +230,10 @@ func consume_energy(amount: int) -> bool:
 	if amount <= 0:
 		return true
 
-	if Global.energy < amount:
+	if energy < amount:
 		return false
 
-	Global.energy -= amount
+	energy -= amount
 	refresh_energy_hud()
 
 	return true
@@ -237,9 +243,9 @@ func restore_energy(amount: int) -> void:
 	if amount <= 0:
 		return
 
-	Global.energy = mini(
-		Global.energy + amount,
-		Global.max_energy
+	energy = mini(
+		energy + amount,
+		max_energy
 	)
 
 	refresh_energy_hud()
@@ -249,8 +255,8 @@ func increase_max_energy(amount: int) -> void:
 	if amount <= 0:
 		return
 
-	Global.max_energy += amount
-	Global.energy += amount
+	max_energy += amount
+	energy += amount
 
 	create_hp_hud()
 	refresh_hp_hud()
