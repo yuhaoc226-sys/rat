@@ -2,10 +2,6 @@ extends Node
 
 var playerRef = null
 
-# Player HP
-var max_hp: int = 10
-var hp: int = 10
-
 
 func _exit_tree():
 	if playerRef != null:
@@ -15,8 +11,8 @@ func _exit_tree():
 func pushToJSONDB(array):
 	var json_push = {
 		"items": [],
-		"max_hp": max_hp,
-		"hp": hp
+		"max_hp": playerRef.max_hp,
+		"hp": playerRef.hp
 	}
 
 	for item in array:
@@ -66,15 +62,15 @@ func pullFromJSONDB():
 	var data = jsonReader.data
 
 	# Load HP, including compatibility with old saves.
-	max_hp = data.get("max_hp", data.get("max_energy", 10))
-	hp = data.get("hp", data.get("energy", max_hp))
-
+	var max_hp = data.get("max_hp", data.get("max_energy", 10))
+	var hp = data.get("hp", data.get("energy", max_hp))
 	hp = clampi(hp, 0, max_hp)
-
+	
+	var playerStats = [max_hp, hp]
 	# Load inventory.
 	for item in data["items"]:
 		arrayOfItemsFromDB.append(
 			gameItems.new(item["name"], item["id"])
 		)
 
-	return arrayOfItemsFromDB
+	return [arrayOfItemsFromDB, playerStats]
