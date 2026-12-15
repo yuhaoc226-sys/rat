@@ -1,9 +1,14 @@
 extends CharacterBody2D
+#test
 
 var speed = 300.0
 var jump_velocity = -400.0
 
-@onready var attack_cooldown_timer = $AttackTimer as Timer
+var attack_scene: PackedScene = load("res://Joel_Player/scenes/rat_attack.tscn")
+var attack = attack_scene.instantiate()
+
+@onready var attack_duration_timer = $AttackDuration as Timer
+@onready var attack_cooldown_timer = $AttackCooldown as Timer
 @onready var attack_list = $AttackList
 
 @onready var hp_row = $HPHUD/HPRow as HBoxContainer
@@ -35,9 +40,6 @@ var max_energy: int
 var battery_icons: Array[TextureRect] = []
 
 signal pickup(item)
-signal attack
-signal despawn_attack
-
 
 func _ready() -> void:
 	Global.playerRef = self
@@ -55,7 +57,8 @@ func _ready() -> void:
 	refresh_hp_hud()
 	energy = 10
 	max_energy = 10
-
+	
+	
 func _physics_process(delta: float) -> void:
 	if not paused:
 		speed = 300.0
@@ -104,8 +107,9 @@ func _physics_process(delta: float) -> void:
 		# Attacking consumes one energy.
 		if Input.is_action_just_pressed("attack") and attack_cooldown:
 			attack_cooldown = false
-			attack.emit(global_position)
-			attack_cooldown_timer.start()
+
+			attack_duration_timer.start()
+			attack_list.add_child(attack)
 
 		var direction := Input.get_axis("ui_left", "ui_right")
 
@@ -122,6 +126,13 @@ func _physics_process(delta: float) -> void:
 			$RatLeft.visible = true
 
 		move_and_slide()
+
+func _on_attack_duration_timeout() -> void:
+	attack_cooldown_timer.start()
+	attack_list.remove_child(attack)
+
+func _on_attack_cooldown_timeout() -> void:
+	attack_cooldown = true
 
 func create_hp_hud() -> void:
 	for icon in hp_icons:
@@ -249,7 +260,6 @@ func restore_energy(amount: int) -> void:
 
 	refresh_energy_hud()
 
-
 func increase_max_energy(amount: int) -> void:
 	if amount <= 0:
 		return
@@ -266,10 +276,10 @@ func _on_testing_game_board_game_paused() -> void:
 	if paused:
 		hp_hud.visible = false
 	else:
-		hp_hud.visible = false
+		hp_hud.visible = true
+	
 
 
 func _on_attack_timer_timeout() -> void:
 	attack_cooldown = true
 	attack_cooldown_timer.wait_time = 0.5
-	despawn_attack.emit()
