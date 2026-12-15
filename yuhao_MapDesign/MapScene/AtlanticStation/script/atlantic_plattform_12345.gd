@@ -49,14 +49,15 @@ func _process(delta: float) -> void:
 	
 
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if (!elevatorGateLeverTriggered):
-		$elevator/elevatorGateLever/elevatorGateLever.flip_h = true
-		$elevator/elevatorGate.open()
-		print("collide")
-	pass # Replace with function body.
-
 
 func _on_ch_tscn_area_entered(area: Area2D) -> void:
 	if (area == $elevator/ChTscnArea/ChTscn_toSewer):
 		$elevator/ChTscnArea/ChTscn_toSewer.target_scene = load("res://yuhao_MapDesign/MapScene/AtlanticStation/scene/AtlanticSewer.tscn")
+
+
+func _on_elevator_area_entered(area: Area2D) -> void:
+	if not elevatorGateLeverTriggered:
+		elevatorGateLeverTriggered = true
+		$elevator/elevatorGateLever/elevatorGateLever.flip_h = true
+		$elevator/elevatorGate.open()
+		print("Attack hit lever!")

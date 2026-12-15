@@ -2399,12 +2399,12 @@ position = Vector2(-4022, 826)
 rotation = 3.1415927
 
 [node name="Rat" parent="." unique_id=147440417 instance=ExtResource("5_mu3gn")]
-position = Vector2(216, -509)
+position = Vector2(3874, -948)
 
 [node name="AtlanticPlatfform12345" type="Sprite2D" parent="Rat" unique_id=971325697]
 modulate = Color(1, 1, 1, 0.46666667)
 z_index = -2
-position = Vector2(10, 8)
+position = Vector2(-23, 8)
 scale = Vector2(2.1594746, 1.6225)
 texture = ExtResource("6_2ls22")
 

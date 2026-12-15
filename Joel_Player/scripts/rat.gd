@@ -58,6 +58,9 @@ func _ready() -> void:
 	energy = 10
 	max_energy = 10
 	
+	attack.collision_layer =2;
+	attack.collision_mask = 2;
+	
 	
 func _physics_process(delta: float) -> void:
 	if not paused:
@@ -104,10 +107,8 @@ func _physics_process(delta: float) -> void:
 			facing_up = false
 			facing_down = true
 
-		# Attacking consumes one energy.
 		if Input.is_action_just_pressed("attack") and attack_cooldown:
 			attack_cooldown = false
-
 			attack_duration_timer.start()
 			attack_list.add_child(attack)
 
