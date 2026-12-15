@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7cirehtx55sy"]
 
-[ext_resource type="Script" uid="uid://dqg5tkuqjjppp" path="res://yuhao_SettingsUI/settings/settings.gd" id="1_w44vd"]
+[ext_resource type="Script" uid="uid://dqg5tkuqjjppp" path="res://yuhao_SettingsUI/settings/settingsUI.gd" id="1_w44vd"]
+
 
 [node name="Settings" type="Control" unique_id=2037862088]
 layout_mode = 3

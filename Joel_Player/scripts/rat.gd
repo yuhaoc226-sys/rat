@@ -103,10 +103,9 @@ func _physics_process(delta: float) -> void:
 
 		# Attacking consumes one energy.
 		if Input.is_action_just_pressed("attack") and attack_cooldown:
-			if consume_energy(1):
-				attack_cooldown = false
-				attack.emit(global_position)
-				attack_cooldown_timer.start()
+			attack_cooldown = false
+			attack.emit(global_position)
+			attack_cooldown_timer.start()
 
 		var direction := Input.get_axis("ui_left", "ui_right")
 
