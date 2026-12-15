@@ -267,7 +267,8 @@ func _on_testing_game_board_game_paused() -> void:
 	if paused:
 		hp_hud.visible = false
 	else:
-		hp_hud.visible = false
+		hp_hud.visible = true
+	
 
 
 func _on_attack_timer_timeout() -> void:
