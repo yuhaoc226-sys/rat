@@ -274,7 +274,6 @@ func _on_testing_game_board_game_paused() -> void:
 	if paused:
 		hp_hud.visible = false
 	else:
-<<<<<<< HEAD
 		hp_hud.visible = true
 	
 
@@ -282,7 +281,3 @@ func _on_testing_game_board_game_paused() -> void:
 func _on_attack_timer_timeout() -> void:
 	attack_cooldown = true
 	attack_cooldown_timer.wait_time = 0.5
-	despawn_attack.emit()
-=======
-		hp_hud.visible = false
->>>>>>> 1ab3136133987cf36b88fa21dd42ad66bf1a81b3

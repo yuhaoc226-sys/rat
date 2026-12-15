@@ -44,10 +44,14 @@ shape = SubResource("RectangleShape2D_kxi2o")
 [node name="AttackList" type="Node2D" parent="." unique_id=1962706048]
 script = ExtResource("3_cainm")
 
-[node name="AttackTimer" type="Timer" parent="." unique_id=396660563]
+[node name="AttackCooldown" type="Timer" parent="." unique_id=396660563]
 wait_time = 0.5
 one_shot = true
 ignore_time_scale = true
+
+[node name="AttackDuration" type="Timer" parent="." unique_id=55326308]
+wait_time = 1.125
+one_shot = true
 
 [node name="HPHUD" type="CanvasLayer" parent="." unique_id=1967969527]
 layer = 10
@@ -66,3 +70,6 @@ offset_top = 32.0
 offset_right = 398.0
 offset_bottom = 64.0
 theme_override_constants/separation = 4
+
+[connection signal="timeout" from="AttackCooldown" to="." method="_on_attack_cooldown_timeout"]
+[connection signal="timeout" from="AttackDuration" to="." method="_on_attack_duration_timeout"]
