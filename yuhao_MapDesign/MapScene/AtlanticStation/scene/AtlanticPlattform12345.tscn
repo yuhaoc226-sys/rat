@@ -2386,7 +2386,7 @@ sources/1 = SubResource("TileSetAtlasSource_usuvv")
 sources/2 = SubResource("TileSetAtlasSource_itx1s")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxi2o"]
-size = Vector2(9729, 131)
+size = Vector2(512.875, 446)
 
 [node name="AtlanticPlattform12345" type="TileMapLayer" unique_id=973136844]
 position = Vector2(3, 2)
@@ -2402,7 +2402,7 @@ position = Vector2(-4026, 852)
 rotation = 3.1415927
 
 [node name="Rat" parent="." unique_id=147440417 instance=ExtResource("5_mu3gn")]
-position = Vector2(186, -489)
+position = Vector2(2968, -467)
 
 [node name="AtlanticPlatfform12345" type="Sprite2D" parent="Rat" unique_id=971325697]
 modulate = Color(1, 1, 1, 0.46666667)
@@ -2435,9 +2435,10 @@ texture = ExtResource("9_wfpdb")
 [node name="DeathReturn" type="Area2D" parent="." unique_id=1501604333]
 position = Vector2(3212, -2475)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathReturn" unique_id=651686209]
-position = Vector2(925, 3809)
+[node name="SpawnPTelevatorLeft" type="CollisionShape2D" parent="DeathReturn" unique_id=651686209]
+position = Vector2(112, 1993)
 shape = SubResource("RectangleShape2D_kxi2o")
 
 [connection signal="area_entered" from="ChTscnArea" to="." method="_on_ch_tscn_area_entered"]
 [connection signal="area_entered" from="elevator" to="." method="_on_elevator_area_entered"]
+[connection signal="area_entered" from="DeathReturn" to="." method="_on_death_return_area_entered"]
