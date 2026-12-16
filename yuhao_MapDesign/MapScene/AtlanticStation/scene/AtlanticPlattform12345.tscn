@@ -2434,6 +2434,8 @@ texture = ExtResource("9_wfpdb")
 
 [node name="DeathReturn" type="Area2D" parent="." unique_id=1501604333]
 position = Vector2(3212, -2475)
+collision_layer = 4
+collision_mask = 4
 
 [node name="SpawnPTelevatorLeft" type="CollisionShape2D" parent="DeathReturn" unique_id=651686209]
 position = Vector2(112, 1993)
