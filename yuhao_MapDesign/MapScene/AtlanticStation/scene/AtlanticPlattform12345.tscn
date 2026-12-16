@@ -2402,7 +2402,7 @@ position = Vector2(-4026, 852)
 rotation = 3.1415927
 
 [node name="Rat" parent="." unique_id=147440417 instance=ExtResource("5_mu3gn")]
-position = Vector2(2926, -449)
+position = Vector2(2968, -467)
 
 [node name="AtlanticPlatfform12345" type="Sprite2D" parent="Rat" unique_id=971325697]
 modulate = Color(1, 1, 1, 0.46666667)
@@ -2438,10 +2438,6 @@ position = Vector2(3212, -2475)
 [node name="SpawnPTelevatorLeft" type="CollisionShape2D" parent="DeathReturn" unique_id=651686209]
 position = Vector2(112, 1993)
 shape = SubResource("RectangleShape2D_kxi2o")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1973269880]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1192482587]
 
 [connection signal="area_entered" from="ChTscnArea" to="." method="_on_ch_tscn_area_entered"]
 [connection signal="area_entered" from="elevator" to="." method="_on_elevator_area_entered"]
