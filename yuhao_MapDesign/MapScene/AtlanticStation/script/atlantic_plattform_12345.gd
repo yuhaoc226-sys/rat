@@ -5,6 +5,7 @@ extends TileMapLayer
 # Called when the node enters the scene tree for the first time.
 # AtlanticPlattform script (Second script)
 @onready var ratRespawnPos;
+@onready var rat = $Rat
 
 func _ready() -> void:
 	var chtscnSewer = $ChTscnArea/ChTscnSewer
@@ -64,10 +65,10 @@ func _on_elevator_area_entered(area: Area2D) -> void:
 		print("Attack hit lever!")
 		
 		
-
+func respawn_rat() -> void:
+	rat.velocity = Vector2.ZERO
+	rat.global_position = ratRespawnPos
 
 func _on_death_return_area_entered(area: Area2D) -> void:
 	ratRespawnPos = area.global_position
-	print(area.global_position)
-	print("set Spawn at " + area.name)
-	
+	print("Set spawn at ", area.name, " -> ", ratRespawnPos)
