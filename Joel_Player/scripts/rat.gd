@@ -51,12 +51,15 @@ func _ready() -> void:
 	items = dbCall[0]
 	max_hp = dbCall[1][0]
 	hp = dbCall[1][1]
+	energy = 10
+	max_energy = 10
+	energy = dbCall[1][2]
+	max_energy = dbCall[1][3]
 	items[0].printOutItemPropterties()
+	take_damage(1)
 
 	create_hp_hud()
 	refresh_hp_hud()
-	energy = 10
-	max_energy = 10
 	
 	attack.collision_layer =2;
 	attack.collision_mask = 2;
@@ -141,7 +144,7 @@ func create_hp_hud() -> void:
 
 	hp_icons.clear()
 
-	for i in range(max_hp):
+	for i in range(max_energy):
 		var battery := TextureRect.new()
 
 		battery.texture = BATTERY_TEXTURE
@@ -153,8 +156,8 @@ func create_hp_hud() -> void:
 		hp_icons.append(battery)
 
 	var total_width = (
-		max_hp * BATTERY_SIZE.x
-		+ max(0, max_hp - 1) * BATTERY_SEPARATION
+		max_energy * BATTERY_SIZE.x
+		+ max(0, max_energy - 1) * BATTERY_SEPARATION
 	)
 
 	hp_row.add_theme_constant_override(

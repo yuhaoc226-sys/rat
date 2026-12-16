@@ -12,7 +12,9 @@ func pushToJSONDB(array):
 	var json_push = {
 		"items": [],
 		"max_hp": playerRef.max_hp,
-		"hp": playerRef.hp
+		"hp": playerRef.hp,
+		"max_energy": playerRef.max_energy,
+		"energy": playerRef.energy
 	}
 
 	for item in array:
@@ -62,11 +64,14 @@ func pullFromJSONDB():
 	var data = jsonReader.data
 
 	# Load HP, including compatibility with old saves.
-	var max_hp = data.get("max_hp", data.get("max_energy", 10))
-	var hp = data.get("hp", data.get("energy", max_hp))
+	var max_hp = data.get("max_hp", 10)
+	var hp = data.get("hp", 10)
+	var energy = data.get("energy", 10)
+	var max_energy = data.get("max_energy", 10)
+	
 	hp = clampi(hp, 0, max_hp)
 	
-	var playerStats = [max_hp, hp]
+	var playerStats = [max_hp, hp, energy, max_energy]
 	# Load inventory.
 	for item in data["items"]:
 		arrayOfItemsFromDB.append(
