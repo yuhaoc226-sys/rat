@@ -197,7 +197,7 @@ func take_damage(amount: int) -> void:
 
 	hp = maxi(0, hp - amount)
 	refresh_hp_hud()
-
+	
 
 func restore_hp(amount: int) -> void:
 	if amount <= 0:
