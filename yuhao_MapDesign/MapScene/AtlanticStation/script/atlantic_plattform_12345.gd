@@ -49,9 +49,6 @@ func play_spawn_jump(offset: Vector2, extra_height: float) -> void:
 func _process(delta: float) -> void:
 	pass
 	
-
-
-
 func _on_ch_tscn_area_entered(area: Area2D) -> void:
 	if (area == $elevator/ChTscnArea/ChTscn_toSewer):
 		$elevator/ChTscnArea/ChTscn_toSewer.target_scene = load("res://yuhao_MapDesign/MapScene/AtlanticStation/scene/AtlanticSewer.tscn")
@@ -72,3 +69,7 @@ func respawn_rat() -> void:
 func _on_death_return_area_entered(area: Area2D) -> void:
 	ratRespawnPos = area.global_position
 	print("Set spawn at ", area.name, " -> ", ratRespawnPos)
+
+
+func _on_kill_zone_area_entered(area: Area2D) -> void:
+	pass # Replace with function body.
