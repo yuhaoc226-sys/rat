@@ -1,9 +1,9 @@
 extends Node2D
 
+const RAT_SCENE: PackedScene = preload("res://Joel_Player/scenes/rat.tscn")
+
 @export var target_scene: PackedScene
-@export var tpPoint: Vector2
-@export var landing_offset: Vector2 = Vector2.ZERO # Set to non-zero (e.g., Vector2(80, -100)) for jump-out exits
-@export var jump_height: float = 40.0               # Extra height above the landing spot
+@export var target_spawn_pos: Vector2 = Vector2.ZERO
 
 var leaving: bool = false
 
@@ -21,9 +21,14 @@ func get_exit_direction() -> Vector2:
 	return Vector2.ZERO
 
 func _on_player_leaving_the_scene(body: Node2D) -> void:
-	if body is CharacterBody2D and not leaving and not body.get_meta("is_spawn_jumping", false):
+	if body is CharacterBody2D and not leaving:
 		leaving = true
 		body.velocity = get_exit_direction()
+		body.set_physics_process(false)
+		body.velocity = Vector2.ZERO
+		var exit_offset: Vector2 = get_exit_direction().normalized() * 150.0
+		var move_tween = create_tween()
+		move_tween.tween_property(body, "global_position", body.global_position + exit_offset, 0.4)
 		
 		var tween = create_tween()
 		tween.tween_property($CanvasLayer/ColorRect, "modulate:a", 1.0, 0.2)
@@ -31,19 +36,22 @@ func _on_player_leaving_the_scene(body: Node2D) -> void:
 		await tween.finished
 		
 		if target_scene != null:
-			# Pass the landing data directly to the next scene via root metadata
-			if landing_offset != Vector2.ZERO:
-				get_tree().root.set_meta("spawn_jump_data", {
-					"offset": landing_offset,
-					"height": jump_height
-				})
-				
 			Global.pushToJSONDB(Global.playerRef.items)
-			get_tree().change_scene_to_packed(target_scene)
+			
+			var next_scene_instance = target_scene.instantiate()
+			var new_rat = RAT_SCENE.instantiate()
+			
+			new_rat.position = target_spawn_pos
+			
+			next_scene_instance.add_child(new_rat)
+			
+			var current_scene = get_tree().current_scene
+			get_tree().root.add_child(next_scene_instance)
+			get_tree().current_scene = next_scene_instance
+			current_scene.queue_free()
 		else:
 			push_warning("No target_scene assigned to " + name)
 
 func _on_player_entering_the_scene(body: Node2D) -> void:
-	# Do not push the player down if they are currently executing a spawn jump
-	if body is CharacterBody2D and not leaving and not body.get_meta("is_spawn_jumping", false):
+	if body is CharacterBody2D and not leaving:
 		body.velocity = Vector2(0, 1000)
