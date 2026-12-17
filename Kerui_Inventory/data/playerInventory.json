@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-{"energy":10,"hp":5,"items":[{"description":"","id":"2","name":"sword"}],"max_energy":10,"max_hp":10}
-=======
-{"energy":10,"hp":0,"items":[{"description":"","id":"2","name":"sword"}],"max_energy":10,"max_hp":10}
->>>>>>> e481ab61bf3a3b85e2de520bf0f509713f207d80
+{"energy":6,"hp":10,"items":[{"description":"","id":"2","name":"sword"}],"max_energy":10,"max_hp":10}
