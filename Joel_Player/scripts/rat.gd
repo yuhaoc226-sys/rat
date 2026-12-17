@@ -283,7 +283,6 @@ func _on_testing_game_board_game_paused() -> void:
 		hp_hud.visible = true
 	
 
-
 func _on_attack_timer_timeout() -> void:
 	attack_cooldown = true
 	attack_cooldown_timer.wait_time = 0.5
