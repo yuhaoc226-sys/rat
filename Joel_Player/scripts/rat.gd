@@ -111,8 +111,22 @@ func _physics_process(delta: float) -> void:
 			facing_down = true
 
 		if Input.is_action_just_pressed("attack") and attack_cooldown:
+			var pos_x = $".".global_position.x
+			var pos_y = $".".global_position.y
 			attack_cooldown = false
 			attack_duration_timer.start()
+			if (facing_left):
+				attack.rat_position_x = pos_x - 200.0
+				attack.rat_position_y = pos_y - 50.0
+			if (facing_right):
+				attack.rat_position_x = pos_x + 50.0
+				attack.rat_position_y = pos_y - 50.0
+			if (facing_up):
+				attack.rat_position_x = pos_x - 75.0
+				attack.rat_position_y = pos_y - 125.0
+			if (facing_down):
+				attack.rat_position_x = pos_x - 75.0
+				attack.rat_position_y = pos_y + 25.0
 			attack_list.add_child(attack)
 
 		var direction := Input.get_axis("ui_left", "ui_right")
