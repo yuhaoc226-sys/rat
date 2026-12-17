@@ -56,10 +56,10 @@ func _ready() -> void:
 	energy = dbCall[1][2]
 	max_energy = dbCall[1][3]
 	items[0].printOutItemPropterties()
-	take_damage(1)
+	consume_energy(1)
 
 	create_hp_hud()
-	refresh_hp_hud()
+	refresh_hud()
 	
 	attack.collision_layer =2;
 	attack.collision_mask = 2;
@@ -111,8 +111,22 @@ func _physics_process(delta: float) -> void:
 			facing_down = true
 
 		if Input.is_action_just_pressed("attack") and attack_cooldown:
+			var pos_x = $".".global_position.x
+			var pos_y = $".".global_position.y
 			attack_cooldown = false
 			attack_duration_timer.start()
+			if (facing_left):
+				attack.rat_position_x = pos_x - 200.0
+				attack.rat_position_y = pos_y - 50.0
+			if (facing_right):
+				attack.rat_position_x = pos_x + 50.0
+				attack.rat_position_y = pos_y - 50.0
+			if (facing_up):
+				attack.rat_position_x = pos_x - 75.0
+				attack.rat_position_y = pos_y - 125.0
+			if (facing_down):
+				attack.rat_position_x = pos_x - 75.0
+				attack.rat_position_y = pos_y + 25.0
 			attack_list.add_child(attack)
 
 		var direction := Input.get_axis("ui_left", "ui_right")
@@ -171,11 +185,16 @@ func create_hp_hud() -> void:
 	)
 
 
-func refresh_hp_hud() -> void:
+func refresh_hud() -> void:
 	hp = clampi(hp, 0, max_hp)
 
+	var current_energy = clampi(
+			energy,
+			0,
+			max_energy
+		)
 	for i in range(hp_icons.size()):
-		if i < hp:
+		if i < current_energy:
 			hp_icons[i].modulate = Color.WHITE
 		else:
 			hp_icons[i].modulate = Color.BLACK
@@ -199,7 +218,7 @@ func take_damage(amount: int) -> void:
 		return
 
 	hp = maxi(0, hp - amount)
-	refresh_hp_hud()
+	refresh_hud()
 	
 
 func restore_hp(amount: int) -> void:
@@ -211,7 +230,7 @@ func restore_hp(amount: int) -> void:
 		max_hp
 	)
 
-	refresh_hp_hud()
+	refresh_hud()
 
 
 func increase_max_hp(amount: int) -> void:
@@ -222,7 +241,7 @@ func increase_max_hp(amount: int) -> void:
 	hp += amount
 
 	create_hp_hud()
-	refresh_hp_hud()
+	refresh_hud()
 	
 	
 func refresh_energy_hud() -> void:
@@ -272,7 +291,7 @@ func increase_max_energy(amount: int) -> void:
 	energy += amount
 
 	create_hp_hud()
-	refresh_hp_hud()
+	refresh_hud()
 
 func _on_testing_game_board_game_paused() -> void:
 	paused = !paused

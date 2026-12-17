@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dixka1outmspc"]
 
 [ext_resource type="Texture2D" uid="uid://dl4fh5426ryqx" path="res://assets/shared/icon.svg" id="1_odeah"]
+[ext_resource type="Script" uid="uid://fsar5citld6k" path="res://Joel_Player/scenes/rat_attack.gd" id="1_p3lit"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kwx4u"]
 radius = 48.0
@@ -10,6 +11,7 @@ height = 168.0
 z_index = 1
 collision_layer = 2
 collision_mask = 2
+script = ExtResource("1_p3lit")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1863456521]
 position = Vector2(77, 58)
