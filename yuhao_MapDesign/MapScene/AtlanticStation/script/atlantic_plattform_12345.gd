@@ -1,11 +1,10 @@
 extends TileMapLayer
 
 @export var elevatorGateLeverTriggered = false
-#@export var ratInitialPosition = Vector2(0,0)
 # Called when the node enters the scene tree for the first time.
 # AtlanticPlattform script (Second script)
 @onready var ratRespawnPos;
-@onready var rat = $Rat
+@onready var rat : CharacterBody2D
 
 func _ready() -> void:
 	var chtscnSewer = $ChTscnArea/ChTscnSewer
@@ -72,4 +71,8 @@ func _on_death_return_area_entered(area: Area2D) -> void:
 
 
 func _on_kill_zone_area_entered(area: Area2D) -> void:
-	pass # Replace with function body.
+	if (area == rat):
+		Global.pushToJSONDB(Global.playerRef.items)
+		rat.take_damage(1)
+		rat.queue_free()
+		pass

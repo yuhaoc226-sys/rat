@@ -1,5 +1,7 @@
 extends TileMapLayer
 
+@onready var ratRespawnPos;
+@onready var rat : CharacterBody2D
 func _ready() -> void:
 	var ChTscn_Atlantic12345 = $Area2D/ChTscn_AtlanticStation
 	ChTscn_Atlantic12345.rotation_degrees = 0

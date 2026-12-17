@@ -44,6 +44,7 @@ func _on_player_leaving_the_scene(body: Node2D) -> void:
 			new_rat.position = target_spawn_pos
 			
 			next_scene_instance.add_child(new_rat)
+			next_scene_instance.rat = new_rat
 			
 			var current_scene = get_tree().current_scene
 			get_tree().root.add_child(next_scene_instance)
