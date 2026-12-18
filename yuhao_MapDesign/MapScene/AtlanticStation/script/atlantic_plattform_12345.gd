@@ -3,14 +3,23 @@ extends TileMapLayer
 @export var elevatorGateLeverTriggered = false
 # Called when the node enters the scene tree for the first time.
 # AtlanticPlattform script (Second script)
-@onready var ratRespawnPos;
-@onready var rat : CharacterBody2D
+@onready var rat: CharacterBody2D = $Rat
+var ratRespawnPos: Vector2
 
 func _ready() -> void:
+	ratRespawnPos = rat.global_position
+
+	$DeathReturn.body_shape_entered.connect(
+		_on_death_return_body_shape_entered
+	)
+
 	var chtscnSewer = $ChTscnArea/ChTscnSewer
 	chtscnSewer.rotation_degrees = 0
-	chtscnSewer.target_scene = load("res://yuhao_MapDesign/MapScene/AtlanticStation/scene/AtlanticSewer.tscn")
-	
+	chtscnSewer.target_scene = load(
+		"res://yuhao_MapDesign/MapScene/AtlanticStation/scene/AtlanticSewer.tscn"
+	)
+	chtscnSewer.target_spawn_pos = Vector2(2037, 181)
+
 	if get_tree().root.has_meta("spawn_jump_data"):
 		var jump_data = get_tree().root.get_meta("spawn_jump_data")
 		get_tree().root.remove_meta("spawn_jump_data")
@@ -62,17 +71,53 @@ func _on_elevator_area_entered(area: Area2D) -> void:
 		
 		
 func respawn_rat() -> void:
-	rat.velocity = Vector2.ZERO
 	rat.global_position = ratRespawnPos
+	rat.velocity = Vector2.ZERO
 
-func _on_death_return_area_entered(area: Area2D) -> void:
-	ratRespawnPos = area.global_position
-	print("Set spawn at ", area.name, " -> ", ratRespawnPos)
+	rat.visible = true
+	rat.set_physics_process(true)
+
+	rat_respawning = false
 
 
-func _on_kill_zone_area_entered(area: Area2D) -> void:
-	if (area == rat):
-		Global.pushToJSONDB(Global.playerRef.items)
-		rat.take_damage(1)
-		rat.queue_free()
-		pass
+
+	
+var rat_respawning := false
+
+func _on_kill_zone_body_entered(body: Node2D) -> void:
+	if body != rat or rat_respawning:
+		return
+	rat_respawning = true
+
+	rat.take_damage(1)
+	Global.pushToJSONDB(rat.items)
+
+	rat.velocity = Vector2.ZERO
+	rat.set_physics_process(false)
+	rat.visible = false
+
+	await get_tree().create_timer(0.5).timeout
+
+	respawn_rat()
+
+func _on_death_return_body_shape_entered(
+	body_rid: RID,
+	body: Node2D,
+	body_shape_index: int,
+	local_shape_index: int
+) -> void:
+	if body != rat:
+		return
+
+	var owner_id: int = $DeathReturn.shape_find_owner(local_shape_index)
+
+	if owner_id == -1:
+		return
+
+	var checkpoint = $DeathReturn.shape_owner_get_owner(owner_id)
+
+	if checkpoint is CollisionShape2D:
+		ratRespawnPos = checkpoint.global_position
+
+		print("Checkpoint activated: ", checkpoint.name)
+		print("Respawn position: ", ratRespawnPos)
