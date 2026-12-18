@@ -90,7 +90,7 @@ func _on_kill_zone_body_entered(body: Node2D) -> void:
 	rat_respawning = true
 
 	rat.take_damage(1)
-	Global.pushToJSONDB(rat.items)
+	Global.pushToJSONDB(Global.playerRef.items)
 
 	rat.velocity = Vector2.ZERO
 	rat.set_physics_process(false)
