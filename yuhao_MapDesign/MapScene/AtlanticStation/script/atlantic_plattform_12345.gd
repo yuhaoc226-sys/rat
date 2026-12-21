@@ -1,6 +1,6 @@
 extends TileMapLayer
 
-@export var elevatorGateLeverTriggered = false
+
 # Called when the node enters the scene tree for the first time.
 # AtlanticPlattform script (Second script)
 @onready var rat: CharacterBody2D = $Rat
@@ -61,13 +61,15 @@ func _on_ch_tscn_area_entered(area: Area2D) -> void:
 	if (area == $elevator/ChTscnArea/ChTscn_toSewer):
 		$elevator/ChTscnArea/ChTscn_toSewer.target_scene = load("res://yuhao_MapDesign/MapScene/AtlanticStation/scene/AtlanticSewer.tscn")
 
-
+@export var elevatorGateLeverTriggered = false
 func _on_elevator_area_entered(area: Area2D) -> void:
 	if not elevatorGateLeverTriggered:
 		elevatorGateLeverTriggered = true
 		$elevator/elevatorGateLever/elevatorGateLever.flip_h = true
 		$elevator/elevatorGate.open()
 		print("Attack hit lever!")
+		
+
 		
 		
 func respawn_rat() -> void:
@@ -121,3 +123,11 @@ func _on_death_return_body_shape_entered(
 
 		print("Checkpoint activated: ", checkpoint.name)
 		print("Respawn position: ", ratRespawnPos)
+
+@export var SnailGateLeverTriggered = false
+func _on_snail_boss_gate_area_entered(area: Area2D) -> void:
+	if not SnailGateLeverTriggered:
+		SnailGateLeverTriggered = true
+		$SnailBossGate/SnailGateLever/SnailGateLever.flip_h = true
+		$SnailBossGate/SnailBossGate.open()
+		print("Attack hit lever!")
