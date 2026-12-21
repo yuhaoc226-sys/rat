@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 var speed = 300.0
 var jump_velocity = -400.0
+var climbing = false;
 
 var attack_scene: PackedScene = load("res://Joel_Player/scenes/rat_attack.tscn")
 var attack = attack_scene.instantiate()
@@ -36,7 +37,6 @@ var max_hp: int
 var hp: int
 var energy: int
 var max_energy: int
-# Stores the TextureRect nodes representing individual batteries.
 var battery_icons: Array[TextureRect] = []
 
 signal pickup(item)
@@ -64,14 +64,14 @@ func _ready() -> void:
 	attack.collision_layer =2;
 	attack.collision_mask = 2;
 	
-	
 func _physics_process(delta: float) -> void:
 	if not paused:
 		speed = 300.0
 
 		if not is_on_floor():
 			velocity += get_gravity() * delta
-
+		if climbing:
+			velocity -= get_gravity() * delta
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 			velocity.y = jump_velocity
 
@@ -144,6 +144,7 @@ func _physics_process(delta: float) -> void:
 			$RatLeft.visible = true
 
 		move_and_slide()
+
 
 func _on_attack_duration_timeout() -> void:
 	attack_cooldown_timer.start()
