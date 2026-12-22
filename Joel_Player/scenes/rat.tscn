@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://b36cdaoygob4x" path="res://Joel_Player/scripts/rat.gd" id="1_he66r"]
 [ext_resource type="PackedScene" uid="uid://duc3b6ta6aciw" path="res://yuhao_SettingsUI/testing/testing gameBoard.tscn" id="2_6271o"]
 [ext_resource type="Texture2D" uid="uid://dmodv32630yqh" path="res://Joel_Player/assets/Ratright.png" id="2_cainm"]
-[ext_resource type="Script" uid="uid://7d5xba1t5eue" path="res://Joel_Player/scripts/attack_list.gd" id="3_cainm"]
 [ext_resource type="Texture2D" uid="uid://d22hbm67op8v4" path="res://Joel_Player/assets/Ratleft.png" id="3_tyyep"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kwx4u"]
@@ -43,7 +42,6 @@ position = Vector2(1, 1.5)
 shape = SubResource("RectangleShape2D_kxi2o")
 
 [node name="AttackList" type="Node2D" parent="." unique_id=1962706048]
-script = ExtResource("3_cainm")
 
 [node name="AttackCooldown" type="Timer" parent="." unique_id=396660563]
 wait_time = 0.5
@@ -51,8 +49,10 @@ one_shot = true
 ignore_time_scale = true
 
 [node name="AttackDuration" type="Timer" parent="." unique_id=55326308]
-wait_time = 1.125
+wait_time = 0.5
 one_shot = true
+
+[node name="DashTimer" type="Timer" parent="." unique_id=1511562885]
 
 [node name="HPHUD" type="CanvasLayer" parent="." unique_id=1967969527]
 layer = 10
@@ -74,3 +74,4 @@ theme_override_constants/separation = 4
 
 [connection signal="timeout" from="AttackCooldown" to="." method="_on_attack_cooldown_timeout"]
 [connection signal="timeout" from="AttackDuration" to="." method="_on_attack_duration_timeout"]
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]

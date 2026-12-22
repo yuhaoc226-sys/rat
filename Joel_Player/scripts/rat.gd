@@ -10,6 +10,7 @@ var attack = attack_scene.instantiate()
 
 @onready var attack_duration_timer = $AttackDuration as Timer
 @onready var attack_cooldown_timer = $AttackCooldown as Timer
+@onready var dash_timer = $DashTimer as Timer
 @onready var attack_list = $AttackList
 
 @onready var hp_row = $HPHUD/HPRow as HBoxContainer
@@ -71,12 +72,12 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	if not paused:
-		speed = 300.0
-
 		if not is_on_floor():
 			velocity += get_gravity() * delta
+			
 		if climbing:
 			velocity -= get_gravity() * delta
+			
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 			velocity.y = jump_velocity
 
@@ -87,15 +88,16 @@ func _physics_process(delta: float) -> void:
 
 		if is_on_floor():
 			second_jump = true
-
+			dash_num = 1
+		
 		if Input.is_action_pressed("sprint"):
-			speed = 500.0
+			current_State = State.RUN
+		elif (current_State != State.DASH):
+			current_State = State.WALK
 		
 		if Input.is_action_just_pressed("dash"):
-			if (dash_num > 0):
-				pass
-				
-
+			current_State = State.DASH
+		
 		if Input.is_action_just_pressed("face_left"):
 			rat_direction = 0
 
@@ -107,7 +109,7 @@ func _physics_process(delta: float) -> void:
 
 		if Input.is_action_just_pressed("face_down"):
 			rat_direction = 3
-
+		
 		if Input.is_action_just_pressed("attack") and attack_cooldown:
 			var pos_x = $".".global_position.x
 			var pos_y = $".".global_position.y
@@ -130,14 +132,9 @@ func _physics_process(delta: float) -> void:
 			elif (previous_direction == 0):
 				rat_direction = 0
 			attack_list.add_child(attack)
-
+			
 		var direction := Input.get_axis("ui_left", "ui_right")
-
-		if direction:
-			velocity.x = direction * speed
-		else:
-			velocity.x = move_toward(velocity.x, 0, speed)
-
+		
 		if direction > 0:
 			$RatRight.visible = true
 			$RatLeft.visible = false
@@ -148,6 +145,31 @@ func _physics_process(delta: float) -> void:
 			previous_direction = 0
 
 		move_and_slide()
+		
+		if current_State == State.WALK:
+			speed = 300.0
+			if direction:
+				velocity.x = direction * speed
+			else:
+				velocity.x = move_toward(velocity.x, 0, speed)
+
+		if current_State == State.RUN:
+			speed = 500.0
+			if direction:
+				velocity.x = direction * speed
+			else:
+				velocity.x = move_toward(velocity.x, 0, speed)
+		
+		if current_State == State.DASH:
+			if (dash_num > 0):
+				dash_num -= 1
+				speed = 750.0
+				dash_timer.start()
+				if direction:
+					velocity.x = direction * speed
+				else:
+					velocity.x = move_toward(velocity.x, 0, speed)
+				
 
 func _on_attack_duration_timeout() -> void:
 	attack_cooldown_timer.start()
@@ -155,6 +177,10 @@ func _on_attack_duration_timeout() -> void:
 
 func _on_attack_cooldown_timeout() -> void:
 	attack_cooldown = true
+
+func _on_dash_timer_timeout() -> void:
+	dash_num = 1
+	is_dashing = false
 
 func create_hp_hud() -> void:
 	for icon in hp_icons:
