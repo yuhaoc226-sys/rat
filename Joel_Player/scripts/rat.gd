@@ -72,12 +72,20 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	if not paused:
+<<<<<<< HEAD
 		if not is_on_floor():
 			velocity += get_gravity() * delta
 			
 		if climbing:
 			velocity -= get_gravity() * delta
 			
+=======
+		speed = 300.0
+
+		if not is_on_floor() and not climbing:
+			velocity += get_gravity() * delta
+			
+>>>>>>> 71d795f8d50b56ca601de6841b275401b9eda88b
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 			velocity.y = jump_velocity
 
