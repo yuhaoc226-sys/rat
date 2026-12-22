@@ -22,3 +22,4 @@ export_credentials.cfg
 *.exe
 # Uncomment if the project does not version PCK files as runtime dependencies.
 # *.pck
+.\Kerui_Inventory\data\playerInventory.json
