@@ -23,14 +23,19 @@ const BATTERY_SEPARATION = 4
 
 var hp_icons: Array[TextureRect] = []
 
-var second_jump = true
 var paused = false
+
+var second_jump = true
+
 var attack_cooldown = true
 
-var facing_left = false
-var facing_right = true
-var facing_up = false
-var facing_down = false
+enum State { DASH, RUN, WALK }
+var current_State: State = State.WALK
+
+var dash_num = 1
+
+var rat_direction = 1
+var previous_direction = 1
 
 var items = []
 var max_hp: int
@@ -61,7 +66,7 @@ func _ready() -> void:
 	create_hp_hud()
 	refresh_hud()
 	
-	attack.collision_layer =2;
+	attack.collision_layer = 2;
 	attack.collision_mask = 2;
 	
 func _physics_process(delta: float) -> void:
@@ -85,48 +90,45 @@ func _physics_process(delta: float) -> void:
 
 		if Input.is_action_pressed("sprint"):
 			speed = 500.0
+		
+		if Input.is_action_just_pressed("dash"):
+			if (dash_num > 0):
+				pass
+				
 
-		if Input.is_action_pressed("face_left"):
-			facing_left = true
-			facing_right = false
-			facing_up = false
-			facing_down = false
+		if Input.is_action_just_pressed("face_left"):
+			rat_direction = 0
 
-		if Input.is_action_pressed("face_right"):
-			facing_left = false
-			facing_right = true
-			facing_up = false
-			facing_down = false
+		if Input.is_action_just_pressed("face_right"):
+			rat_direction = 1
 
-		if Input.is_action_pressed("face_up"):
-			facing_left = false
-			facing_right = false
-			facing_up = true
-			facing_down = false
+		if Input.is_action_just_pressed("face_up"):
+			rat_direction = 2
 
-		if Input.is_action_pressed("face_down"):
-			facing_left = false
-			facing_right = false
-			facing_up = false
-			facing_down = true
+		if Input.is_action_just_pressed("face_down"):
+			rat_direction = 3
 
 		if Input.is_action_just_pressed("attack") and attack_cooldown:
 			var pos_x = $".".global_position.x
 			var pos_y = $".".global_position.y
 			attack_cooldown = false
 			attack_duration_timer.start()
-			if (facing_left):
+			if (rat_direction == 0):
 				attack.rat_position_x = pos_x - 200.0
 				attack.rat_position_y = pos_y - 50.0
-			if (facing_right):
+			if (rat_direction == 1):
 				attack.rat_position_x = pos_x + 50.0
 				attack.rat_position_y = pos_y - 50.0
-			if (facing_up):
+			if (rat_direction == 2):
 				attack.rat_position_x = pos_x - 75.0
 				attack.rat_position_y = pos_y - 125.0
-			if (facing_down):
+			if (rat_direction == 3):
 				attack.rat_position_x = pos_x - 75.0
 				attack.rat_position_y = pos_y + 25.0
+			if (previous_direction == 1):
+				rat_direction = 1
+			elif (previous_direction == 0):
+				rat_direction = 0
 			attack_list.add_child(attack)
 
 		var direction := Input.get_axis("ui_left", "ui_right")
@@ -139,12 +141,13 @@ func _physics_process(delta: float) -> void:
 		if direction > 0:
 			$RatRight.visible = true
 			$RatLeft.visible = false
+			previous_direction = 1
 		elif direction < 0:
 			$RatRight.visible = false
 			$RatLeft.visible = true
+			previous_direction = 0
 
 		move_and_slide()
-
 
 func _on_attack_duration_timeout() -> void:
 	attack_cooldown_timer.start()
@@ -301,8 +304,3 @@ func _on_testing_game_board_game_paused() -> void:
 		hp_hud.visible = false
 	else:
 		hp_hud.visible = true
-	
-
-func _on_attack_timer_timeout() -> void:
-	attack_cooldown = true
-	attack_cooldown_timer.wait_time = 0.5
